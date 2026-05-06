@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>JS Class & Inheritance</title>
+</head>
+
+<body>
+
+    <h2>Class with Static Method & Inheritance</h2>
+    <p id="output"></p>
+
+    <script>
+        // Parent Class
+        class Person {
+            constructor(name, age) {
+                this.name = name;
+                this.age = age;
+            }
+
+            // Method to display details
+            showDetails() {
+                return "Name: " + this.name + ", Age: " + this.age;
+            }
+
+            // Static Method
+            static greet() {
+                return "Welcome to the Class Example!";
+            }
+        }
+
+        // Child Class (Inheritance)
+        class Student extends Person {
+            constructor(name, age, grade) {
+                super(name, age); // calling parent constructor
+                this.grade = grade;
+            }
+
+            // Method to display student details
+            showStudentDetails() {
+                return this.showDetails() + ", Grade: " + this.grade;
+            }
+        }
+
+        // Access static method
+        let message = Person.greet();
+
+        // Create object of Student class
+        let student1 = new Student("Aisha", 15, "9th Grade");
+
+        // Display output
+        document.getElementById("output").innerHTML =
+            message + "<br><br>" + student1.showStudentDetails();
+
+    </script>
+
+</body>
+
+</html>
